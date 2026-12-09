@@ -1,0 +1,30 @@
+{
+ "question": "<p>畫面上有 6 個圓。</p>",
+ "correct": "true",
+ "l10n": {
+  "trueText": "是",
+  "falseText": "否",
+  "score": "得分 @score / @total",
+  "checkAnswer": "檢查",
+  "submitAnswer": "送出",
+  "showSolutionButton": "看答案",
+  "tryAgain": "再試一次",
+  "wrongAnswerMessage": "答錯了",
+  "correctAnswerMessage": "答對了！",
+  "scoreBarLabel": "得分 :num / :total",
+  "a11yCheck": "檢查答案",
+  "a11yShowSolution": "顯示答案",
+  "a11yRetry": "重試"
+ },
+ "behaviour": {
+  "enableRetry": true,
+  "enableSolutionsButton": true,
+  "enableCheckButton": true,
+  "confirmCheckDialog": false,
+  "confirmRetryDialog": false,
+  "autoCheck": true
+ },
+ "media": {
+  "disableImageZooming": false
+ }
+}

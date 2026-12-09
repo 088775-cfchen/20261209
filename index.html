@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>幼稚園數數樂園</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>幼稚園數數樂園</h1>
+</header>
+
+<main id="app">
+  <div class="workspace">
+    <!-- 中間左方：H5P 是非題 -->
+    <section id="h5p-area" aria-label="是非題作答區">
+      <div class="panel-title">請回答是非題</div>
+      <div id="h5p-container"></div>
+      <div id="status-banner" class="status-banner" aria-live="polite">點一點右邊的圓圈數數看，再選「是」或「否」喔！</div>
+    </section>
+
+    <!-- 中間右方：p5.js 數圓圈畫布 -->
+    <section id="p5-area" aria-label="數圓圈遊戲區">
+      <div class="panel-header">
+        <span class="panel-title">點點圓圈來數數</span>
+        <span id="count-badge" class="count-badge">已數：0 個</span>
+      </div>
+      <div id="canvas-holder"></div>
+    </section>
+  </div>
+
+  <!-- 下方：答題紀錄與匯出/清空按鈕 -->
+  <section id="record-area" aria-label="答題紀錄區">
+    <div class="record-header">
+      <div class="score-summary">
+        答對題數：<strong id="correct-count">0</strong> 題 ／ 已作答：<strong id="total-count">0</strong> 題
+      </div>
+      <div class="record-actions">
+        <button type="button" id="btn-export-csv" class="btn btn-export">匯出 CSV 答題紀錄</button>
+        <button type="button" id="btn-clear-records" class="btn btn-clear">清空答題紀錄</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="record-table">
+        <thead>
+          <tr>
+            <th>題號</th>
+            <th>題目內容</th>
+            <th>實際圓圈數</th>
+            <th>結果</th>
+            <th>答題時間</th>
+          </tr>
+        </thead>
+        <tbody id="record-tbody">
+          <tr class="empty-row">
+            <td colspan="5">目前還沒有答題紀錄，快來玩玩看吧！</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="lib/p5.min.js"></script>
+<script src="h5p-player/main.bundle.js"></script>
+<script>
+// 載入 H5P，使用內容支援的 div 嵌入模式，並檢查路徑與 Live Server
+const H5P_PATH = 'h5p/count-tf';
+window.h5pReady = (async () => {
+  const el = document.getElementById('h5p-container');
+  try {
+    if (window.location.protocol === 'file:') {
+      el.innerHTML = '<p class="warn">請用 VS Code 的「Open with Live Server」開啟網頁，不能直接點兩下開檔喔！</p>';
+      return null;
+    }
+
+    const H5PConstructor = window.H5PStandalone && (window.H5PStandalone.H5P || window.H5PStandalone);
+    if (typeof H5PConstructor !== 'function') {
+      el.innerHTML = '<p class="warn">找不到 h5p-player/main.bundle.js：請確認 index.html 與 h5p、h5p-player、lib 資料夾放在同一層！</p>';
+      return null;
+    }
+
+    const ok = await fetch(H5P_PATH + '/h5p.json').then(r => r.ok).catch(() => false);
+    if (!ok) {
+      el.innerHTML = '<p class="warn">找不到 ' + H5P_PATH + '/h5p.json：請確認老師的 H5P 內容已放進 h5p 資料夾。</p>';
+      return null;
+    }
+
+    await new H5PConstructor(el, {
+      h5pJsonPath: H5P_PATH,
+      embedType: 'div',
+      frameJs: 'h5p-player/frame.bundle.js',
+      frameCss: 'h5p-player/styles/h5p.css'
+    });
+
+    return el;
+  } catch (e) {
+    el.innerHTML = '<p class="warn">H5P 載入失敗：' + e.message + '</p>';
+    return null;
+  }
+})();
+</script>
+<script src="bridge.js"></script>
+<script src="sketch.js"></script>
+</body>
+</html>

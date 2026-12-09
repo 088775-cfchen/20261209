@@ -1,0 +1,126 @@
+{
+  "courseId": "h5p-p5",
+  "week": "H5P-3",
+  "assignment": "數圓圈",
+  "title": "H5P × p5.js：數圓圈",
+  "deadline": "2027-01-31",
+  "repoName": "h5p-p5-count",
+  "scaffold": "full",
+  "requiredFiles": [
+    "index.html",
+    "sketch.js",
+    "bridge.js",
+    "style.css"
+  ],
+  "acceptance": [
+    "當我重新整理，應該看到圓的數量改變",
+    "當畫面有 6 個圓、題目說 6 個，我選「是」應該被判答對",
+    "當我按「下一題」，應該出現新的圓和新的題目，而且答題仍然會變色",
+    "當我按「看解答」，應該看到圓上標出號碼、H5P 標出正確答案",
+    "當我答題後重新整理，應該看到同樣的圓和我上次的選擇"
+  ],
+  "cards": [
+    {
+      "name": "學習1：p5.js 畫圓，H5P 是非題出現",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 p5.js、H5P 與 h5p-standalone 的網頁工程師，請用國中老師聽得懂的說法解釋你改了什麼"
+        },
+        "goal": {
+          "example": "範例已經載入 H5P 是非題，請在上方加 p5.js 畫布，隨機畫 4～9 個圓"
+        },
+        "audience": {
+          "example": "國中生，電腦與手機都會使用"
+        },
+        "layout": {
+          "example": "畫布在上、H5P 在下；圓不要互相重疊"
+        },
+        "constraints": {
+          "example": "執行環境：本機用 Live Server（或提示教練的網頁預覽）開啟，最後放 GitHub Pages。H5P 播放器用資料夾內的 h5p-player/（h5p-standalone 3.x），不要改用 CDN，也不要嵌入別人網站的 iframe。H5P 內容在 h5p/ 資料夾，不要修改 h5p/ 裡的程式庫。H5P 會放在 iframe 裡：要監聽 iframe 裡的 H5P.externalDispatcher；外面網頁的 CSS 管不到 iframe，改樣式要用 customCss。只修改 index.html、sketch.js、bridge.js、style.css，請給我完整的檔案內容並註明檔名",
+          "hint": "已預先寫好 H5P 的注意事項（陷阱），按一下帶入，再補上這一步特別的限制"
+        },
+        "acceptance": {
+          "example": "當我重新整理，應該看到圓的數量改變"
+        }
+      }
+    },
+    {
+      "name": "學習2：p5.js 出題，交給 H5P",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 p5.js、H5P 與 h5p-standalone 的網頁工程師，請用國中老師聽得懂的說法解釋你改了什麼"
+        },
+        "goal": {
+          "example": "把 p5.js 產生的題目和正確答案換進 H5P 是非題"
+        },
+        "audience": {
+          "example": "國中生，電腦與手機都會使用"
+        },
+        "content": {
+          "example": "h5p-standalone 用 fetch() 讀 content/content.json：請包裝 window.fetch，讀到 content.json 時把 question 換成「畫面上有 N 個圓。」，correct 換成字串 \"true\" 或 \"false\"（不是布林值）"
+        },
+        "constraints": {
+          "example": "執行環境：本機用 Live Server（或提示教練的網頁預覽）開啟，最後放 GitHub Pages。H5P 播放器用資料夾內的 h5p-player/（h5p-standalone 3.x），不要改用 CDN，也不要嵌入別人網站的 iframe。H5P 內容在 h5p/ 資料夾，不要修改 h5p/ 裡的程式庫。H5P 會放在 iframe 裡：要監聽 iframe 裡的 H5P.externalDispatcher；外面網頁的 CSS 管不到 iframe，改樣式要用 customCss。只修改 index.html、sketch.js、bridge.js、style.css，請給我完整的檔案內容並註明檔名",
+          "hint": "已預先寫好 H5P 的注意事項（陷阱），按一下帶入，再補上這一步特別的限制"
+        },
+        "acceptance": {
+          "example": "當畫面有 6 個圓、題目說 6 個，我選「是」應該被判答對"
+        }
+      }
+    },
+    {
+      "name": "學習3：答題回饋與 p5.js 控制 H5P",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 p5.js、H5P 與 h5p-standalone 的網頁工程師，請用國中老師聽得懂的說法解釋你改了什麼"
+        },
+        "goal": {
+          "example": "答對圓圈變綠、答錯變紅；畫布上有「看解答」「重答」「下一題」按鈕"
+        },
+        "audience": {
+          "example": "國中生，電腦與手機都會使用"
+        },
+        "interaction": {
+          "example": "H5P → p5.js：監聽 answered；p5.js → H5P：resetTask()、showSolutions()、getScore()。下一題：同一頁再載入第二個 H5P 容易出錯，請把「要換題」記在 sessionStorage，再重新整理網頁產生新題目"
+        },
+        "constraints": {
+          "example": "執行環境：本機用 Live Server（或提示教練的網頁預覽）開啟，最後放 GitHub Pages。H5P 播放器用資料夾內的 h5p-player/（h5p-standalone 3.x），不要改用 CDN，也不要嵌入別人網站的 iframe。H5P 內容在 h5p/ 資料夾，不要修改 h5p/ 裡的程式庫。H5P 會放在 iframe 裡：要監聽 iframe 裡的 H5P.externalDispatcher；外面網頁的 CSS 管不到 iframe，改樣式要用 customCss。只修改 index.html、sketch.js、bridge.js、style.css，請給我完整的檔案內容並註明檔名",
+          "hint": "已預先寫好 H5P 的注意事項（陷阱），按一下帶入，再補上這一步特別的限制"
+        },
+        "acceptance": {
+          "example": "當我按「下一題」，應該出現新的圓和新的題目，而且答題仍然會變色\n當我按「看解答」，應該看到圓上標出號碼、H5P 標出正確答案"
+        }
+      }
+    },
+    {
+      "name": "學習4：重新整理後還原作答",
+      "fields": {
+        "role": {
+          "example": "你是熟悉 p5.js、H5P 與 h5p-standalone 的網頁工程師，請用國中老師聽得懂的說法解釋你改了什麼"
+        },
+        "goal": {
+          "example": "重新整理網頁後，畫面還是同一組圓，H5P 也還原上次的選擇"
+        },
+        "audience": {
+          "example": "國中生，電腦與手機都會使用"
+        },
+        "content": {
+          "example": "作答後用 localStorage 存題目、instance.getCurrentState() 與作答紀錄；載入時用 contentUserData: [{ state: \"JSON 字串\" }] 還原，而且要設定 id（不要用 dataType / previousState 的格式，3.x 版無法還原）"
+        },
+        "constraints": {
+          "example": "執行環境：本機用 Live Server（或提示教練的網頁預覽）開啟，最後放 GitHub Pages。H5P 播放器用資料夾內的 h5p-player/（h5p-standalone 3.x），不要改用 CDN，也不要嵌入別人網站的 iframe。H5P 內容在 h5p/ 資料夾，不要修改 h5p/ 裡的程式庫。H5P 會放在 iframe 裡：要監聽 iframe 裡的 H5P.externalDispatcher；外面網頁的 CSS 管不到 iframe，改樣式要用 customCss。只修改 index.html、sketch.js、bridge.js、style.css，請給我完整的檔案內容並註明檔名",
+          "hint": "已預先寫好 H5P 的注意事項（陷阱），按一下帶入，再補上這一步特別的限制"
+        },
+        "acceptance": {
+          "example": "當我答題後重新整理，應該看到同樣的圓和我上次的選擇"
+        }
+      }
+    }
+  ],
+  "checklist": [
+    "correct 寫成字串 \"true\"/\"false\"",
+    "按「下一題」會出現新的圓與新題目",
+    "重新整理可還原",
+    "作答紀錄可匯出"
+  ]
+}
